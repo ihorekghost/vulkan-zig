@@ -229,7 +229,7 @@ Note that the proxy must be passed a _pointer_ to a wrapper. This is because the
 
 ### Bitflags
 
-Packed structs of bools are used for bit flags in vulkan-zig, instead of both a `FlagBits` and `Flags` variant. Places where either of these variants are used are both replaced by this packed struct instead. This means that even in places where just one flag would normally be accepted, the packed struct is accepted. The programmer is responsible for only enabling a single bit.
+Packed structs of bools are used for bit flags in vulkan-zig, instead of both a `FlagBits` and `Flags` variant. Places where either of these variants are used are both replaced by this bitpack struct instead. This means that even in places where just one flag would normally be accepted, the bitpack struct is accepted. The programmer is responsible for only enabling a single bit.
 
 Each bit is defaulted to `false`, and the first `bool` is aligned to guarantee the overal alignment
 of each Flags type to guarantee ABI compatibility when passing bitfields through structs:
